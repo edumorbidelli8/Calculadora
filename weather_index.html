@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="weather_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-cloud-sun"></i> Weather Dashboard</h1>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search city..." 
+                    class="search-input"
+                >
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button id="locationBtn" class="location-btn" title="Use your location">
+                    <i class="fas fa-location-dot"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Current Weather Card -->
+            <section class="current-weather" id="currentWeather">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading weather data...
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section class="forecast-section">
+                <h2>5-Day Forecast</h2>
+                <div class="forecast-container" id="forecastContainer">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading forecast...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Details -->
+            <section class="details-section" id="detailsSection">
+                <h2>Additional Details</h2>
+                <div class="details-grid" id="detailsGrid">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading details...
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Weather data powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap API</a></p>
+            <p class="last-updated">Last updated: <span id="lastUpdated">-</span></p>
+        </footer>
+    </div>
+
+    <script src="weather.js"></script>
+</body>
+</html>
